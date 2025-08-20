@@ -349,7 +349,8 @@ async def get_student_grades_with_details(
     ]
     
     grades = await db.grades.aggregate(pipeline).to_list(1000)
-    return grades
+    # Serialize ObjectIds
+    return [serialize_document(grade) for grade in grades]
 
 # Teacher Schedule Routes
 @api_router.post("/schedules", response_model=TeacherSchedule)
