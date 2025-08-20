@@ -404,7 +404,8 @@ async def get_schedules(
     ]
     
     schedules = await db.schedules.aggregate(pipeline).to_list(1000)
-    return schedules
+    # Serialize ObjectIds
+    return [serialize_document(schedule) for schedule in schedules]
 
 @api_router.get("/schedules/teacher/{teacher_id}/today")
 async def get_teacher_today_schedule(
