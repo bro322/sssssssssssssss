@@ -435,7 +435,8 @@ async def get_teacher_today_schedule(
     ]
     
     schedules = await db.schedules.aggregate(pipeline).to_list(1000)
-    return schedules
+    # Serialize ObjectIds
+    return [serialize_document(schedule) for schedule in schedules]
 
 # Dashboard Routes
 @api_router.get("/dashboard/stats")
