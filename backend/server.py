@@ -143,6 +143,18 @@ class Token(BaseModel):
     user: UserResponse
 
 # Helper functions
+def serialize_document(doc):
+    """Convert MongoDB document to JSON serializable format"""
+    if isinstance(doc, dict):
+        for key, value in doc.items():
+            if isinstance(value, ObjectId):
+                doc[key] = str(value)
+            elif isinstance(value, dict):
+                doc[key] = serialize_document(value)
+            elif isinstance(value, list):
+                doc[key] = [serialize_document(item) if isinstance(item, dict) else str(item) if isinstance(item, ObjectId) else item for item in value]
+    return doc
+
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
 
