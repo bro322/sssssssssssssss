@@ -1,34 +1,393 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* معهد فاتنة للدورات التعليمية - التصميم الأساسي */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+body {
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  direction: rtl;
+  text-align: right;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 50%, #dbeafe 100%);
 }
 
-.App-link {
-    color: #61dafb;
+/* الألوان المخصصة للمعهد */
+:root {
+  --fatina-pink: #ec4899;
+  --fatina-pink-light: #f9a8d4;
+  --fatina-pink-dark: #be185d;
+  --fatina-blue: #3b82f6;
+  --fatina-blue-light: #93c5fd;
+  --fatina-blue-dark: #1d4ed8;
+  --fatina-purple: #8b5cf6;
+  --fatina-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* أنماط البطاقات */
+.fatina-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(236, 72, 153, 0.1);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  transition: all 0.3s ease;
+}
+
+.fatina-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(236, 72, 153, 0.15);
+}
+
+/* أنماط الأزرار */
+.fatina-btn {
+  background: var(--fatina-gradient);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 16px rgba(236, 72, 153, 0.3);
+}
+
+.fatina-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(236, 72, 153, 0.4);
+}
+
+.fatina-btn:active {
+  transform: translateY(0);
+}
+
+.fatina-btn-outline {
+  background: transparent;
+  color: var(--fatina-pink);
+  border: 2px solid var(--fatina-pink);
+  border-radius: 15px;
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fatina-btn-outline:hover {
+  background: var(--fatina-pink);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* أنماط حقول الإدخال */
+.fatina-input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid rgba(236, 72, 153, 0.2);
+  border-radius: 15px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+}
+
+.fatina-input:focus {
+  outline: none;
+  border-color: var(--fatina-pink);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+.fatina-select {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid rgba(236, 72, 153, 0.2);
+  border-radius: 15px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* أنماط العناوين */
+.fatina-title {
+  background: var(--fatina-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.fatina-subtitle {
+  color: var(--fatina-blue-dark);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* أنماط الجداول */
+.fatina-table {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.1);
+}
+
+.fatina-table th {
+  background: var(--fatina-gradient);
+  color: white;
+  padding: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.fatina-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+  text-align: center;
+}
+
+.fatina-table tr:hover {
+  background: rgba(236, 72, 153, 0.05);
+}
+
+/* أنماط الإحصائيات */
+.stat-card {
+  background: var(--fatina-gradient);
+  color: white;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(236, 72, 153, 0.2);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3);
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* أنماط شريط التنقل */
+.fatina-navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.fatina-logo {
+  background: var(--fatina-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+/* أنماط التنبيهات */
+.fatina-alert {
+  padding: 15px 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.fatina-alert-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.fatina-alert-error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3);
+}
+
+.fatina-alert-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  box-shadow: 0 8px 16px rgba(245, 158, 11, 0.3);
+}
+
+.fatina-alert-info {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+}
+
+/* التخطيط المرن */
+.fatina-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.fatina-grid {
+  display: grid;
+  gap: 25px;
+}
+
+.fatina-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.fatina-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.fatina-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .fatina-container {
+    padding: 0 15px;
+  }
+  
+  .fatina-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  .fatina-input, .fatina-select {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+  
+  .stat-number {
+    font-size: 28px;
+  }
+  
+  .fatina-table {
+    font-size: 14px;
+  }
+  
+  .fatina-table th, .fatina-table td {
+    padding: 10px 8px;
+  }
+}
+
+/* أنماط التحميل */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* أنماط الشارات */
+.fatina-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.fatina-badge-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.fatina-badge-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.fatina-badge-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.fatina-badge-info {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+
+/* تأثيرات الحركة */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-in-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* أنماط إضافية للمعهد */
+.institute-header {
+  text-align: center;
+  padding: 40px 0;
+  background: var(--fatina-gradient);
+  color: white;
+  border-radius: 25px;
+  margin-bottom: 30px;
+}
+
+.institute-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid white;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-text {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.institute-name {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.institute-tagline {
+  font-size: 16px;
+  opacity: 0.9;
 }
